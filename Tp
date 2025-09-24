@@ -1,0 +1,250 @@
+
+#include <stdio.h>
+
+int main() {
+    int n, m;
+    printf("Entrer le nombre de lignes et colonnes);
+    printf("Entrer la matrice A:\n");
+    for(int i=0;i<n;i++)
+        for(int j=0;j<m;j++)
+            scanf("%d",&A[i][j]);
+
+    printf("Entrer la matrice B:\n");
+    for(int i=0;i<n;i++)
+        for(int j=0;j<m;j++)
+            scanf("%d",&B[i][j]);
+
+    // Somme
+    for(int i=0;i<n;i++)
+        for(int j=0;j<m;j++)
+            C[i][j] = A[i][j] + B[i][j];
+
+    printf("Somme des matrices:\n");
+    for(int i=0;i<n;i++) {
+        for(int j=0;j<m;j++) printf("%d ",C[i][j]);
+        printf("\n");
+    }
+}
+
+
+
+
+#include <stdio.h>
+
+int main() {
+    int n, m, p;
+    printf("Entrer dimensions A(n x m) et B(m x p): ");
+    scanf("%d %d %d", &n, &m, &p);
+
+    int A[n][m], B[m][p], C[n][p];
+
+    printf("Entrer matrice A:\n");
+    for(int i=0;i<n;i++)
+        for(int j=0;j<m;j++)
+            scanf("%d",&A[i][j]);
+
+    printf("Entrer matrice B:\n");
+    for(int i=0;i<m;i++)
+        for(int j=0;j<p;j++)
+            scanf("%d",&B[i][j]);
+
+    // Produit
+    for(int i=0;i<n;i++)
+        for(int j=0;j<p;j++) {
+            C[i][j]=0;
+            for(int k=0;k<m;k++)
+                C[i][j] += A[i][k]*B[k][j];
+        }
+
+    printf("Produit A x B:\n");
+    for(int i=0;i<n;i++) {
+        for(int j=0;j<p;j++) printf("%d ",C[i][j]);
+        printf("\n");
+    }
+}
+
+
+ 
+
+
+#include <stdio.h>
+
+int main() {
+    int n, x;
+    printf("Entrer la taille du tableau: ");
+    scanf("%d", &n);
+
+    int T[n];
+    printf("Entrer les elements:\n");
+    for(int i=0;i<n;i++) scanf("%d",&T[i]);
+
+    printf("Entrer la valeur a rechercher: ");
+    scanf("%d",&x);
+
+    int found = -1;
+    for(int i=0;i<n;i++)
+        if(T[i]==x) { found=i; break; }
+
+    if(found!=-1) printf("Element trouve a la position %d\n", found);
+    else printf("Element non trouve\n");
+}
+
+
+
+
+
+
+
+#include <stdio.h>
+
+int main() {
+    int a, b, res=0;
+    printf("Entrer a et b (>0): ");
+    scanf("%d %d",&a,&b);
+
+    for(int i=0;i<b;i++)
+        res += a;   // on ajoute a (b fois)
+
+    printf("a x b = %d\n",res);
+}
+
+
+
+
+
+
+#include <stdio.h>
+
+int main() {
+    int n, sorted=1;
+    printf("Entrer taille du tableau: ");
+    scanf("%d",&n);
+
+    int T[n];
+    printf("Entrer elements:\n");
+    for(int i=0;i<n;i++) scanf("%d",&T[i]);
+
+    for(int i=0;i<n-1;i++) {
+        if(T[i]>T[i+1]) { sorted=0; break; }
+    }
+
+    if(sorted) printf("Le tableau est trie croissant.\n");
+    else printf("Le tableau n'est pas trie.\n");
+}
+
+
+
+
+
+
+
+#include <stdio.h>
+
+void tri(int T[], int n) {
+    for(int i=0;i<n-1;i++)
+        for(int j=i+1;j<n;j++)
+            if(T[i]>T[j]) {
+                int tmp=T[i]; T[i]=T[j]; T[j]=tmp;
+            }
+}
+
+int main() {
+    int n;
+    printf("Entrer taille du tableau: ");
+    scanf("%d",&n);
+
+    int T[n];
+    printf("Entrer elements:\n");
+    for(int i=0;i<n;i++) scanf("%d",&T[i]);
+
+    tri(T,n);
+
+    double mediane;
+    if(n%2==1) mediane=T[n/2];
+    else mediane=(T[n/2 -1]+T[n/2])/2.0;
+
+    printf("Mediane = %.2f\n",mediane);
+}
+
+
+
+
+
+
+#include <stdio.h>
+
+int main() {
+    int n;
+    printf("Entrer taille du tableau: ");
+    scanf("%d",&n);
+
+    int T[n];
+    printf("Entrer elements:\n");
+    for(int i=0;i<n;i++) scanf("%d",&T[i]);
+
+    for(int i=0;i<n/2;i++) {
+        int tmp=T[i];
+        T[i]=T[n-1-i];
+        T[n-1-i]=tmp;
+    }
+
+    printf("Tableau inverse:\n");
+    for(int i=0;i<n;i++) printf("%d ",T[i]);
+}
+
+
+
+
+
+
+
+#include <stdio.h>
+
+int main() {
+    int A[3], B[3], C[3];
+    printf("Entrer vecteur A (3D): ");
+    for(int i=0;i<3;i++) scanf("%d",&A[i]);
+
+    printf("Entrer vecteur B (3D): ");
+    for(int i=0;i<3;i++) scanf("%d",&B[i]);
+
+    C[0] = A[1]*B[2] - A[2]*B[1];
+    C[1] = A[2]*B[0] - A[0]*B[2];
+    C[2] = A[0]*B[1] - A[1]*B[0];
+
+    printf("Produit vectoriel A x B = (%d, %d, %d)\n",C[0],C[1],C[2]);
+}
+
+
+
+
+
+
+#include <stdio.h>
+
+int main() {
+    int n, m;
+    printf("Entrer la taille du vecteur (n): ");
+    scanf("%d",&n);
+    printf("Entrer le nombre de colonnes de la matrice (m): ");
+    scanf("%d",&m);
+
+    int V[n], M[n][m], R[m];
+
+    printf("Entrer vecteur V:\n");
+    for(int i=0;i<n;i++) scanf("%d",&V[i]);
+
+    printf("Entrer matrice M (%d x %d):\n",n,m);
+    for(int i=0;i<n;i++)
+        for(int j=0;j<m;j++)
+            scanf("%d",&M[i][j]);
+
+    for(int j=0;j<m;j++) {
+        R[j]=0;
+        for(int i=0;i<n;i++)
+            R[j]+=V[i]*M[i][j];
+    }
+
+    printf("Resultat V x M:\n");
+    for(int j=0;j<m;j++) printf("%d ",R[j]);
+}
